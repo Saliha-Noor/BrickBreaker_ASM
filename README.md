@@ -208,7 +208,7 @@ a102.exe
 
 ---
 
-## ⚠️ Known Limitations
+##  Known Limitations
 
 - Level 1 and Level 2 share ball speed (1 px/frame); speed increase happens at Level 3
 - Extra Life capped at 3 lives (design choice for difficulty balance)
