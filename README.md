@@ -9,9 +9,9 @@
 
 ##  About
 
-A fully functional Brick Breaker arcade game written entirely in **8086 Assembly Language** — no game engine, no graphics library, no shortcuts. Every pixel is written directly to video memory at segment `A000h`. Every sound is generated through direct port programming. Every collision is resolved using pure coordinate math.
+A fully functional Brick Breaker arcade game written entirely in **8086 Assembly Language** no game engine, no graphics library, no shortcuts. Every pixel is written directly to video memory at segment `A000h`. Every sound is generated through direct port programming. Every collision is resolved using pure coordinate math.
 
-The project was developed across **3 iterations** covering UI prototyping, full game logic, and advanced features including multi-level progression, a power-up system, PC speaker sounds, mouse support, file I/O, and visual effects.
+The project was developed across **3 iterations** covering UI prototyping, full game logic, and advanced features including multi level progression, a power-up system, PC speaker sounds, mouse support, file I/O, and visual effects.
 
 ---
 
@@ -82,15 +82,15 @@ Paddle position controlled via **INT 33h** mouse driver alongside Left/Right arr
 High scores saved to and loaded from `SCORES.DAT` using **INT 21h** DOS file services. Persists across sessions.
 
 ###  Visual Effects
-- **Ball trail** — 4-slot ring buffer of fading ghost positions
-- **Brick break flash** — 2-frame white flash at destroyed brick location
-- **Paddle rainbow glow** — 8-colour shimmer for 5 frames after each bounce
-- **Danger zone** — red line flashes at bottom when ball enters critical zone
+- **Ball trail** : 4-slot ring buffer of fading ghost positions
+- **Brick break flash** : 2-frame white flash at destroyed brick location
+- **Paddle rainbow glow** : 8-colour shimmer for 5 frames after each bounce
+- **Danger zone** :  red line flashes at bottom when ball enters critical zone
 - **Score flash**, **heart pulse**, **HUD colour cycling**
-- **Power-up spin** — falling sprite border cycles through 4 colours
+- **Power-up spin** :  falling sprite border cycles through 4 colours
 
 ###  Pause System
-Press **P** to pause — ball and power-ups freeze, a `PAUSED` banner appears. Press **P** again to resume.
+Press **P** to pause , ball and power-ups freeze, a `PAUSED` banner appears. Press **P** again to resume.
 
 ---
 
@@ -110,10 +110,10 @@ Press **P** to pause — ball and power-ups freeze, a `PAUSED` banner appears. P
 - No INT 10h `AH=0Ch` — direct memory writes only for performance
 
 ### Collision Detection
-- **Walls** — coordinate comparison with clamp
-- **Paddle** — rect-vs-rect: `ballX+4 > paddleX AND ballX < paddleX+paddleW`
-- **Bricks** — scans all 70 entries; first hit reverses `ballDY` and exits loop (prevents double-negation)
-- **Power-up** — rect-vs-rect against paddle every frame
+- **Walls** :coordinate comparison with clamp
+- **Paddle** : rect-vs-rect: `ballX+4 > paddleX AND ballX < paddleX+paddleW`
+- **Bricks** : scans all 70 entries; first hit reverses `ballDY` and exits loop (prevents double-negation)
+- **Power-up** : rect-vs-rect against paddle every frame
 
 ### Game Loop Order (per frame)
 ```
@@ -180,7 +180,6 @@ link a102.obj
 a102.exe
 ```
 
-> **Tip:** Set DOSBox cycles to around `3000` for best gameplay speed. Too high and Level 3 becomes extremely fast.
 
 ---
 
@@ -193,27 +192,6 @@ a102.exe
 | `P` | Pause / Resume |
 | `ESC` | Return to Main Menu |
 | Mouse | Move paddle (if driver available) |
-
----
-
-## 📊 Project Marks
-
-| Iteration | Focus | Marks |
-|-----------|-------|-------|
-| Iteration 1 | Graphics & UI Prototype | 30 / 30 |
-| Iteration 2 | Functional Game — Level 1 | 40 / 40 |
-| Iteration 3 | Full Game + Advanced Features | 30 / 30 |
-| Bonus Features | File I/O, Pause, Sound, Mouse, Effects | +10 / +10 |
-| **Total** | | **110 / 100** |
-
----
-
-##  Known Limitations
-
-- Level 1 and Level 2 share ball speed (1 px/frame); speed increase happens at Level 3
-- Extra Life capped at 3 lives (design choice for difficulty balance)
-- `SCORES.DAT` must be in the active DOSBox mounted directory
-- Tuned for ~3000 DOSBox cycles; very high cycle counts may make Level 3 unplayably fast
 
 ---
 
